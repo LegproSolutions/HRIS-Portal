@@ -1,0 +1,1 @@
+﻿const { PrismaClient } = require('@prisma/client'); const prisma = new PrismaClient(); async function main() { const apps = await prisma.onboardingApplication.findMany({ where: { email: 'nikhilpandey7223@gmail.com' } }); console.log(apps); } main().catch(console.error).finally(() => prisma.$disconnect());
