@@ -193,7 +193,7 @@ function AssignAssetModal({ asset, onClose, onAssigned }: AssignAssetModalProps)
         else if (data?.employees && Array.isArray(data.employees)) rawEmployees = data.employees;
         
         // Filter: Only Internal (no clientId) and Active/Probation employees
-        const internalActiveEmployees = rawEmployees.filter(emp => {
+        const internalActiveEmployees = rawEmployees.filter((emp: any) => {
           const isActive = emp.status === 'ACTIVE' || emp.status === 'active' || emp.status === 'PROBATION' || emp.status === 'probation';
           const isInternal = !emp.clientId && !emp.client;
           return isActive && isInternal;

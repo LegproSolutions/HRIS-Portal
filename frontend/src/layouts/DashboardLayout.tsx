@@ -163,7 +163,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   }, [searchQuery]);
 
   const searchItems = React.useMemo(() => {
-    if (!searchQuery.trim()) return [];
+    if (!searchQuery.trim()) return { items: [] as any[], totalSelectable: 0 };
     
     let items: any[] = [];
     let currentIndex = 0;

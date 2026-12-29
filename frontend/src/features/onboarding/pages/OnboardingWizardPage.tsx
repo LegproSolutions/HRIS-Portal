@@ -98,7 +98,8 @@ function HROnboardingQueue() {
         <h1 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
             {(() => {
               const u = useAuthStore.getState().user;
-              const isHr = u?.role === 'hr' || u?.role === 'superadmin' || u?.role === 'HR_ADMIN' || u?.role === 'SUPER_ADMIN';
+              const role = String(u?.role || '');
+              const isHr = role === 'hr' || role === 'superadmin' || role === 'HR_ADMIN' || role === 'SUPER_ADMIN';
               return isHr ? 'Onboarding - HR View' : "My Client's Employee Onboarding";
             })()}
           </h1>
@@ -150,7 +151,7 @@ function HROnboardingQueue() {
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
           <Users size={36} className="mx-auto mb-3 text-slate-400" />
-          <p className="text-sm text-slate-500">{(() => { const u = useAuthStore.getState().user; const isHr = u?.role === 'hr' || u?.role === 'superadmin' || u?.role === 'HR_ADMIN' || u?.role === 'SUPER_ADMIN'; return isHr ? 'No applications found.' : 'No incomplete onboarding found for your client.'; })()}</p>
+          <p className="text-sm text-slate-500">{(() => { const u = useAuthStore.getState().user; const role = String(u?.role || ''); const isHr = role === 'hr' || role === 'superadmin' || role === 'HR_ADMIN' || role === 'SUPER_ADMIN'; return isHr ? 'No applications found.' : 'No incomplete onboarding found for your client.'; })()}</p>
         </div>
       ) : (
         <div className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-secondary)' }}>
@@ -766,7 +767,7 @@ export default function OnboardingWizardPage() {
         return;
       }
 
-      setAppData((current) => {
+      setAppData((current: any) => {
         if (!current || current.id !== result.id) return current;
         if (
           current.status === result.status &&
@@ -1893,7 +1894,7 @@ export default function OnboardingWizardPage() {
   // ─────────────────────────────────────────────
   // HR View: Show onboarding queue (no ID)
   // ─────────────────────────────────────────────
-  const isHRUser = user?.role === 'hr' || user?.role === 'superadmin' || user?.role === 'HR_ADMIN' || user?.role === 'SUPER_ADMIN';
+  const isHRUser = ['hr', 'superadmin', 'HR_ADMIN', 'SUPER_ADMIN'].includes(String(user?.role || ''));
   const isSupervisor = user?.role === 'client_admin' || user?.role === 'plant_manager' || user?.role === 'supervisor';
 
   if (!applicationId && (isHRUser || isSupervisor)) {

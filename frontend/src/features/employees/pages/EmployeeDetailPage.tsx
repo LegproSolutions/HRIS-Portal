@@ -158,7 +158,7 @@ export default function EmployeeDetailPage() {
           <div className="flex-1">
             <div className="flex items-start gap-3 flex-wrap">
               <h1 className="text-2xl font-bold text-slate-900">{employee.fullName}</h1>
-              <span className="capitalize inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full border" className="capitalize inline-block text-[11px] font-bold px-3 py-0.5 rounded-full bg-slate-800 text-white ml-3">
+              <span className="capitalize inline-block text-[11px] font-bold px-3 py-0.5 rounded-full bg-slate-800 text-white ml-3">
                 {employee.status || 'probation'}
               </span>
             </div>

@@ -123,7 +123,7 @@ export const ClientSettingsTab: React.FC<ClientSettingsTabProps> = ({ client, on
   const handleSave = async () => {
     setLoading(true);
     try {
-      const updatedClient = await clientService.update(client.id, { settings: formData });
+      const updatedClient = await clientService.update(client.id, { settings: formData } as any);
       if (onUpdate && updatedClient) onUpdate(updatedClient);
       setIsEditing(false);
       toast.success('Settings updated successfully.');

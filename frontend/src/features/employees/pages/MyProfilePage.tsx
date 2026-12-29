@@ -1130,7 +1130,7 @@ export default function MyProfilePage() {
       }
 
       // Deduplicate by ID
-      const uniqueDocs = [];
+      const uniqueDocs: any[] = [];
       const seenDocIds = new Set();
       allSourceDocs.forEach(d => {
         if (d.id && !seenDocIds.has(d.id)) {

@@ -449,7 +449,7 @@ export default function TicketDashboardPage() {
           : statCards.map((s) => {
               let active = false;
               if (s.label === 'Total Tickets') active = filters.status === '' && filters.priority === '';
-              else if (s.label === 'Open') active = filters.status === 'OPEN_TICKETS';
+              else if (s.label === 'Open') active = (filters.status as string) === 'OPEN_TICKETS';
               else if (s.label === 'Urgent') active = filters.priority === 'CRITICAL';
               else if (s.label === 'New') active = filters.status === 'NEW';
               else if (s.label === 'In Progress') active = filters.status === 'IN_PROGRESS';

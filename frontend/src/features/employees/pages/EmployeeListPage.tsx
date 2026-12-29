@@ -133,7 +133,7 @@ export default function EmployeeListPage() {
       if (user?.role === 'plant_manager' || user?.role === 'supervisor' || user?.role === 'client_admin') {
         const assignedIds = getAssignedClientIds(user, clients);
         if (assignedIds.length > 0) {
-          if (!assignedIds.includes(e.clientId)) {
+          if (!e.clientId || !assignedIds.includes(e.clientId)) {
             return false;
           }
         }
@@ -165,7 +165,7 @@ export default function EmployeeListPage() {
       if (e.role === 'superadmin') return false;
       if (user?.role === 'plant_manager' || user?.role === 'supervisor' || user?.role === 'client_admin') {
         const assignedIds = getAssignedClientIds(user, clients);
-        if (assignedIds.length > 0 && !assignedIds.includes(e.clientId)) {
+        if (assignedIds.length > 0 && (!e.clientId || !assignedIds.includes(e.clientId))) {
           return false;
         }
       }

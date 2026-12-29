@@ -2,10 +2,10 @@ import React from 'react';
 import { motion, HTMLMotionProps } from 'framer-motion';
 
 // --- Shared Constants ---
-const PAGE_TRANSITION = { duration: 0.35, ease: 'easeOut' };
-const SECTION_TRANSITION = { duration: 0.3, ease: 'easeOut' };
-const CARD_TRANSITION = { duration: 0.25, ease: 'easeOut' };
-const HOVER_TRANSITION = { duration: 0.2, ease: 'easeOut' };
+const PAGE_TRANSITION = { duration: 0.35, ease: 'easeOut' as const };
+const SECTION_TRANSITION = { duration: 0.3, ease: 'easeOut' as const };
+const CARD_TRANSITION = { duration: 0.25, ease: 'easeOut' as const };
+const HOVER_TRANSITION = { duration: 0.2, ease: 'easeOut' as const };
 
 // --- Variants ---
 export const pageVariants = {
@@ -57,13 +57,13 @@ export const listItemVariants = {
 
 export const modalVariants = {
   hidden: { opacity: 0, scale: 0.96, y: 10 },
-  visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', damping: 25, stiffness: 300 } },
+  visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring' as const, damping: 25, stiffness: 300 } },
   exit: { opacity: 0, scale: 0.96, y: 10, transition: { duration: 0.2 } }
 };
 
 export const drawerVariants = {
   hidden: { opacity: 0, x: '100%' },
-  visible: { opacity: 1, x: 0, transition: { type: 'spring', damping: 25, stiffness: 250 } },
+  visible: { opacity: 1, x: 0, transition: { type: 'spring' as const, damping: 25, stiffness: 250 } },
   exit: { opacity: 0, x: '100%', transition: { duration: 0.25 } }
 };
 

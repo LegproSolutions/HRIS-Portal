@@ -16,7 +16,7 @@ import { formatDate } from '@/lib/utils';
 
 // ── Animation variants ──────────────────────────────────────────────────────
 const cv = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.06 } } };
-const iv = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } } };
+const iv = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' as const } } };
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 function getGreeting() {

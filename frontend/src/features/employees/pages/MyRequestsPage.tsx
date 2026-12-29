@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Send, CreditCard, Info } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useUIStore } from '@/stores/uiStore';
-import { getMyProfileUpdateRequests, cancelProfileUpdateRequest } from '@/services/employeeService';
-import { ProfileUpdateRequest } from '@/types';
+import { getMyProfileUpdateRequests, cancelProfileUpdateRequest, type ProfileUpdateRequest } from '@/services/profileUpdateService';
 
 const REQUEST_STATUS_UI = {
   PENDING: { label: 'Pending HR Review', color: '#f59e0b', bg: 'rgba(245,158,11,0.12)' },

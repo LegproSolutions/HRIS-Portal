@@ -13,7 +13,7 @@ import { clientService } from '@/services/clientService';
 import type { Client } from '@/types/client';
 import { formatDate } from '@/lib/utils';
 
-const iv = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } } };
+const iv = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' as const } } };
 
 function StatCard({ label, value, icon: Icon, color, desc, onClick }: any) {
   return (
