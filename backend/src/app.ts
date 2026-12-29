@@ -37,6 +37,16 @@ app.use('/api', limiter);
 // Swagger Documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
 
+// Root route
+app.get('/', (req, res) => {
+  return successResponse(res, {
+    service: 'LEGPRO HRIS Backend API',
+    health: '/health',
+    docs: '/api-docs',
+    api: '/api',
+  }, 'Backend API is running');
+});
+
 // Health Check
 app.get('/health', (req, res) => {
   return successResponse(res, { status: 'UP', timestamp: new Date() }, 'Server is healthy');
